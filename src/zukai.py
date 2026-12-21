@@ -1,0 +1,269 @@
+# -*- coding: utf-8 -*-
+"""図解タブの中身。(タイトル, 条文・出典, HTML) のリスト。
+
+HTML は build.py がそのまま埋め込む（エスケープしない）。
+クラス名は build.py の CSS（.zk 以下）に合わせること。
+"""
+
+ZUKAI_CSS = r"""
+.zk{font-size:14px;line-height:1.65}
+.zk p{margin:6px 0}
+.zk .lab{font-size:12px;font-weight:700;color:#2b5b86;margin:14px 0 4px}
+.zk .sbar{display:flex;min-height:54px;border:2px solid #12324f;border-radius:6px;overflow:hidden;margin:6px 0}
+.zk .sbar>div{min-width:0;padding:6px 8px;font-size:11.5px;line-height:1.3;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.zk .sbar b{font-size:13.5px}
+.zk .c1{background:#12324f;color:#fff}.zk .c2{background:#c8892a;color:#fff}
+.zk .c3{background:#dfe6ee;color:#1b1f24}.zk .c4{background:#f3f5f7;color:#6b7684}
+.zk .cr{background:#c0392b;color:#fff}
+.zk .eq{font-size:12px;color:#6b7684;margin:0 0 6px}
+.zk .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px;margin:8px 0}
+.zk .box{border:1px solid #e3e7ec;border-top:4px solid #12324f;border-radius:8px;padding:9px 11px;background:#fbfcfd;min-width:0}
+.zk .box.r{border-top-color:#c0392b}.zk .box.g{border-top-color:#c8892a}.zk .box.s{border-top-color:#9aa6b2}
+.zk .box h4{margin:0 0 3px;font-size:13.5px}
+.zk .box ul,.zk .box ol{margin:4px 0 0;padding-left:1.2em;font-size:13px}
+.zk .box li{margin:2px 0}
+.zk .k{font-size:22px;font-weight:800;color:#12324f;line-height:1.1}
+.zk .box.r .k{color:#c0392b}
+.zk .amt{display:block;color:#c0392b;font-weight:700}
+.zk .line{position:relative;margin-top:22px}
+.zk .half{position:absolute;top:-6px;bottom:-6px;border-left:3px dashed #c0392b}
+.zk .half span{position:absolute;top:-16px;left:4px;font-size:11px;font-weight:700;color:#c0392b;white-space:nowrap}
+.zk table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+.zk th,.zk td{text-align:left;padding:6px 6px;border-bottom:1px solid #e3e7ec;vertical-align:top}
+.zk th{font-size:11.5px;color:#6b7684;border-bottom:2px solid #12324f}
+.zk td.c{text-align:center}
+.zk .x{color:#c0392b;font-weight:700}
+.zk tr.hl td{background:#fdf1dd}
+.zk .tw{overflow-x:auto}
+.zk .flow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.zk .flow>div{flex:1 1 130px;min-width:0;background:#f3f5f7;border-left:4px solid #12324f;border-radius:6px;padding:8px 10px;font-size:12.5px}
+.zk .flow>div.r{border-left-color:#c0392b;background:#fdeeee}
+.zk .flow b{display:block;font-size:13px}
+.zk .cal{display:flex;gap:3px;margin:6px 0}
+.zk .cal span{flex:1 1 0;min-width:0;text-align:center;padding:6px 2px;background:#f3f5f7;font-size:12px;font-weight:700;border-top:4px solid transparent;border-radius:4px}
+.zk .cal span.in{background:#e8f0f8;border-top-color:#2b5b86}
+.zk .cal span.key{background:#12324f;color:#fff}
+.zk .cal span.gap{background:transparent;color:#9aa6b2}
+.zk .cal small{display:block;font-weight:400;font-size:10.5px}
+.zk .miss{background:#fdeeee;border-left:4px solid #c0392b;border-radius:6px;padding:8px 12px;margin:12px 0 0}
+.zk .miss h4{margin:0 0 3px;color:#c0392b;font-size:12.5px}
+.zk .miss ul{margin:0;padding-left:1.2em;font-size:13px}
+.zk .miss li{margin:3px 0}
+.zk-nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.zk-nav button{font-size:12px;padding:6px 11px;border:1px solid #c9d2dc;border-radius:999px;background:#fff;color:#12324f;cursor:pointer}
+.zk-card{scroll-margin-top:160px}
+"""
+
+ZUKAI = [
+
+# ---------------------------------------------------------------- 理論
+("みなし役員：はじめて50%超で止める", "法令7・71　確認テスト第3回 第一問 問3（理論）", r"""
+<p>同族会社の使用人で経営に従事している者が、3つの割合を順にくぐれるかで判定。乙社（発行済110株・自己株式10株）の例。</p>
+<div class="lab">株主グループ（分母 110株 − 自己株式 10株 ＝ 100株）</div>
+<div class="line"><div class="sbar">
+<div class="c1" style="flex:51"><b>aグループ 51%</b>a40・b2・d4・丙社5</div>
+<div class="c3" style="flex:12"><b>e 12%</b>e4・f8</div>
+<div class="c4" style="flex:37">その他 37%</div>
+</div><div class="half" style="left:50%"><span>50%</span></div></div>
+<div class="grid">
+<div class="box r"><div class="k">50%超</div><h4>第1順位から足して、はじめて50%超になったグループに属する</h4>aグループだけで51% → ここで止める。eグループは入らない</div>
+<div class="box"><div class="k">10%超</div><h4>属するグループの所有割合が10%超</h4>aグループ51%</div>
+<div class="box"><div class="k">5%超</div><h4>本人＋配偶者＋これらで50%超を持つ会社</h4>c：b2＋c0＋丙社5＝7%　d：4%</div>
+</div>
+<div class="tw"><table>
+<tr><th>人</th><th>経営従事</th><th>50%超</th><th>10%超</th><th>5%超</th><th>判定</th></tr>
+<tr><td>a（会長）</td><td class="c x">×</td><td class="c">−</td><td class="c">−</td><td class="c">−</td><td>該当しない</td></tr>
+<tr><td>c</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c">○ 7%</td><td>役員</td></tr>
+<tr><td>d</td><td class="c">○</td><td class="c">○</td><td class="c">○</td><td class="c x">× 4%</td><td>使用人</td></tr>
+<tr class="hl"><td>e</td><td class="c">○</td><td class="c x">×</td><td class="c">−</td><td class="c">−</td><td>使用人</td></tr>
+</table></div>
+<div class="miss"><h4>間違えたところ</h4><ul>
+<li>e氏を○にした。51%＋12%と足し続けた → 51%になった時点で終わり</li>
+<li>同族会社の判定（上位3グループ）と、50%超基準（はじめて50%超まで）は足す範囲が違う</li>
+</ul></div>
+"""),
+
+("特別償却か税額控除か：どちらか一方だけ", "措法42の6・52の3　13-2／確認テスト第3回 第一問 問2", r"""
+<div class="grid">
+<div class="box s"><h4>入口</h4>新品の特定機械装置等を取得し、事業の用に供した<ul><li>機械装置は160万円以上</li><li>圧縮記帳をしたら<b>圧縮後</b>で判定（I機械 2,350,000−1,100,000＝1,250,000 → 該当せず）</li></ul></div>
+<div class="box"><h4>特別償却を受ける</h4><ul><li>償却費で計上：普通償却費＋特別償却費</li><li>または<b>特別償却準備金</b>：特別償却に<b>代えて</b>、限度額以下を<b>損金経理</b>（決算確定日までの<b>剰余金の処分</b>を含む）で積立て → 損金算入</li><li>翌期以後に取崩し（耐用年数10年以上は84月）</li></ul></div>
+<div class="box r"><h4>特別償却を受けない</h4><b>供用年度</b>の法人税額から、いずれか小さい金額を控除<ul><li>① 取得価額 × 7%</li><li>② 法人税額 × 20%</li><li>控除しきれない分は1年繰越し</li></ul></div>
+</div>
+<div class="lab">20%の枠は当期分と繰越分で分け合う（法人税額 1,000・当期分 150・繰越 120）</div>
+<div class="sbar"><div class="c3" style="flex:1"><b>法人税額 × 20% ＝ 枠 200</b></div></div>
+<div class="sbar"><div class="c1" style="flex:150"><b>当期分 150</b></div><div class="cr" style="flex:50"><b>繰越 50</b></div></div>
+<p class="eq">繰越分は「枠200から当期分150を控除した<b>残額</b>」の50まで。（1,000−150）×20%＝170 は誤り</p>
+<div class="miss"><h4>間違えたところ</h4><ul>
+<li>(1) 特別償却を「受ける」とき → 「<b>受けない</b>」とき</li>
+<li>(2)② 法人税額（(1)を控除した金額）×20% → 法人税額×20%（(1)の控除額を控除した<b>残額</b>）</li>
+<li>(2) 開始の日から1年以前 → 開始の日<b>前1年以内</b>に開始した事業年度において生じた特別控除の限度超過額</li>
+<li>確認テスト問2：少額減価償却資産を書いた → 特別償却準備金</li>
+</ul></div>
+"""),
+
+("貸倒引当金：個別と一括の2本立て、翌期に全額戻す", "法52　理論9-1", r"""
+<div class="flow">
+<div><b>〔3〕使える法人</b>中小法人等（期末に大法人による完全支配関係があるもの等を除く）、銀行・保険会社等、リース取引等に係る金銭債権を持つ法人等</div>
+<div><b>〔6〕外す債権</b>完全支配関係がある他の法人に対する金銭債権</div>
+<div class="r"><b>〔1〕〔2〕損金経理で繰入れ</b>限度額まで損金</div>
+<div><b>〔4〕手続</b>確定申告書に記載がある場合に限り適用（宥恕あり）</div>
+<div class="r"><b>〔5〕翌期</b>全額を益金算入</div>
+</div>
+<div class="grid">
+<div class="box r"><h4>〔1〕個別評価（債務者ごと）</h4><ol>
+<li>更生計画認可の決定等で弁済猶予・賦払い<span class="amt">5年を経過する日までに弁済される金額以外</span></li>
+<li>債務超過が相当期間継続し好転の見通しがない等<span class="amt">取立て等の見込みがない一部の金額</span></li>
+<li>更生手続開始の申立て等<span class="amt">（債権 − 実質的に債権でない部分・担保等）× 50%</span></li></ol></div>
+<div class="box"><h4>〔2〕一括評価（その他の債権）</h4><ol>
+<li>原則<span class="amt">帳簿価額 × 貸倒実績率</span></li>
+<li>中小法人等（適用除外事業者を除く）<span class="amt">法定繰入率も使える</span></li></ol></div>
+</div>
+<div class="miss"><h4>間違えたところ</h4><ul>
+<li>〔4〕手続規定が丸ごと抜けた → 書く前に〔1〕〜〔6〕の見出しを並べる</li>
+<li>〔6〕を逆の意味で書いた → 完全支配関係がある他の法人に対する金銭債権は<b>含まない</b></li>
+<li>「見込額につき」→「見込額<b>として</b>」、「繰り入れている場合には」→「繰り入れた金額については」、「債務者が」→「債務者<b>につき</b>」</li>
+</ul></div>
+"""),
+
+("中間申告の日付：10/1 → 11/30", "法71〜76・通則法10　理論14-1", r"""
+<p>3月決算（4/1開始・前期12か月）の場合。月で数える期間は、初日を数えて（午前0時から始まるため）、応当日の<b>前日</b>で満了する。</p>
+<div class="lab">① 開始の日以後6月を経過した日</div>
+<div class="cal"><span class="in">4/1<small>1日目</small></span><span class="gap">…</span><span class="in">9/30<small>満了</small></span><span class="key">10/1<small>6月経過日</small></span></div>
+<div class="lab">② 6月経過日から2月以内</div>
+<div class="cal"><span class="in">10/1<small>1日目</small></span><span class="gap">…</span><span class="key">11/30<small>期限</small></span><span>12/1<small>応当日 ✗</small></span></div>
+<div class="tw"><table>
+<tr><th>方法</th><th>義務／任意</th><th>中身</th></tr>
+<tr><td>〔1〕前年度実績</td><td>しなければならない</td><td>前期の確定申告に係る法人税額 × 中間期間の月数／前期の月数。<b class="x">この金額が10万円以下なら不要</b></td></tr>
+<tr><td>〔2〕仮決算</td><td class="x">できる（〔1〕の事項に代えて）</td><td>〔2〕の税額が〔1〕を<b>超える</b>ときは使えない</td></tr>
+<tr><td>〔6〕電子申告</td><td>しなければならない<br><span class="x">添付書類は記録用の媒体で行うことができる</span></td><td>特定法人：開始の時の資本金の額が1億円超等</td></tr>
+</table></div>
+<div class="miss"><h4>間違えたところ</h4><ul>
+<li>10万円判定を前期の法人税額で → 按分後の①の金額で（199,800×6/12＝99,900 → 不要）</li>
+<li>仮決算・電子申告のただし書を「しなければならない」→「<b>できる</b>」</li>
+<li>〔2〕(3)② の大小が逆</li>
+</ul></div>
+"""),
+
+# ---------------------------------------------------------------- 計算の弱点
+("租税公課：4つの行き先に振り分ける", "法38・55　確認テスト第二問1（演習タブ）", r"""
+<div class="grid">
+<div class="box r"><h4>加算・留保</h4><ul><li>損金計上 法人税・住民税（本税）</li><li>損金計上 納税充当金</li><li>未払事業所税否認（申告期限未到来）<b>ただし製造原価算入分は除く</b></li></ul></div>
+<div class="box g"><h4>加算・社外流出</h4><ul><li>附帯税等（延滞税・延滞金・過怠税）</li><li>罰科金（業務中なら役員分も。給与にしない）</li></ul></div>
+<div class="box"><h4>減算・留保</h4><ul><li>納税充当金から支出した事業税等（前期分）</li></ul></div>
+<div class="box s"><h4>調整なし（損金）</h4><ul><li>中間納付の事業税（延滞金を除く）</li><li>固定資産税：賦課決定の日に全額。未払でもOK</li><li>自動車税・印紙税</li><li>社会保険料の延滞金（法55の列挙にない）</li></ul></div>
+</div>
+<div class="lab">損金になる時期は「確定の仕方」で決まる</div>
+<div class="tw"><table>
+<tr><th>方式</th><th>例</th><th>損金になる日</th></tr>
+<tr><td>申告納税方式</td><td>事業税・事業所税</td><td>申告の日（申告期限未到来の未払は否認）</td></tr>
+<tr><td>賦課課税方式</td><td>固定資産税・自動車税</td><td>賦課決定（納税通知書）の日</td></tr>
+</table></div>
+<div class="miss"><h4>間違えやすいところ</h4><ul>
+<li>中間納付の法人税・住民税は、延滞税・延滞金を<b>抜いてから</b>加算・留保。抜いた分は社外流出</li>
+<li>事業所税の否認は 1,000,000 − 製造原価200,000 ＝ 800,000 だけ</li>
+</ul></div>
+"""),
+
+("受取配当等：持株割合で4つに分ける", "法23・措法67の6　確認テスト第二問4（演習タブ）", r"""
+<div class="lab">持株割合のものさし（数値は確認テストの銘柄）</div>
+<div class="sbar">
+<div class="c4" style="flex:1"><b>5%以下</b>非支配目的<br>20%</div>
+<div class="c3" style="flex:1.3"><b>5%超〜1/3以下</b>その他<br>50%　F社10%</div>
+<div class="c2" style="flex:1.3"><b>1/3超</b>関連法人<br>100%−負債利子　E社35%</div>
+<div class="c1" style="flex:1"><b>100%</b>完全子法人<br>100%　D社</div>
+</div>
+<div class="lab">投資信託は先に「特定株式投資信託か」で分ける</div>
+<div class="flow">
+<div><b>特定株式投資信託でない</b>（G証券投資信託）益金不算入の<b>対象外</b></div>
+<div class="r"><b>特定株式投資信託</b>（H・ETF）外国株価指数連動型でなければ<b>非支配目的とみなす</b> → 20%。持株割合は見ない</div>
+</div>
+<div class="tw"><table>
+<tr><th>銘柄</th><th>区分</th><th>計算</th><th>不算入額</th></tr>
+<tr><td>D社 100%</td><td>完全子法人</td><td>1,800,000</td><td>1,800,000</td></tr>
+<tr><td>E社 35%</td><td>関連法人</td><td>2,400,000 − 負債利子96,000</td><td>2,304,000</td></tr>
+<tr><td>F社 10%</td><td>その他</td><td>（572,976＋源泉147,024）×50%</td><td>360,000</td></tr>
+<tr><td>H ETF</td><td>非支配目的</td><td>（304,866＋源泉55,134）×20%</td><td>72,000</td></tr>
+<tr><td>G</td><td>対象外</td><td>−</td><td>0</td></tr>
+</table></div>
+<div class="miss"><h4>間違えやすいところ</h4><ul>
+<li>手取額で計上している → 源泉税を<b>足し戻して</b>から割合を掛ける</li>
+<li>F社は名義が役員でも実質所得者課税で当社の配当</li>
+</ul></div>
+"""),
+
+("寄附金：3つの箱と2つの限度額", "法37・令73・令77の2　確認テスト第二問5・6（演習タブ）", r"""
+<div class="grid">
+<div class="box"><h4>国等・指定寄附金</h4>全額損金<ul><li>県立高校PTA（体育館は高校に帰属）</li><li>千葉県への低額譲渡 10,000,000</li><li>日赤の災害救護（財務大臣承認）</li><li>学生支援機構のうち学資の貸与分</li></ul><div class="k">12,000,000</div></div>
+<div class="box g"><h4>特定公益増進法人等</h4>特別限度額まで<ul><li>日赤の経常経費</li><li>学生支援機構の残り</li><li>自動車安全運転センター</li></ul><div class="k">3,800,000</div></div>
+<div class="box r"><h4>一般の寄附金</h4>一般限度額まで<ul><li>町内会の祭り費用</li><li>神社の社殿建設</li></ul><div class="k">2,500,000</div></div>
+<div class="box s"><h4>寄附金ではない</h4><ul><li>町内会の会費 → 損金</li><li>社長個人が負担すべき大学への寄附 → 役員給与</li></ul></div>
+</div>
+<div class="lab">限度額の数字（大きい方に小さい割る数）</div>
+<div class="tw"><table>
+<tr><th></th><th>資本金＋資本準備金</th><th>寄附金支出前所得</th><th>×</th></tr>
+<tr><td>一般</td><td>2.5／1000</td><td>2.5／100</td><td>1／4</td></tr>
+<tr><td>特増</td><td>3.75／1000</td><td>6.25／100</td><td>1／2</td></tr>
+</table></div>
+<div class="lab">低額譲渡：寄附金は「時価 − 対価」</div>
+<div class="sbar"><div class="c1" style="flex:15"><b>対価 15,000,000</b></div><div class="cr" style="flex:10"><b>寄附金 10,000,000</b></div></div>
+<p class="eq">時価 25,000,000。簿価 23,000,000 との差 2,000,000 が譲渡益。損益は会社と同じ△8,000,000 なので別表四の加減算はないが、支出寄附金には 10,000,000 を入れる（8,000,000 ではない）</p>
+<div class="miss"><h4>間違えやすいところ</h4><ul>
+<li>同じ相手でも使途で区分が変わる（日赤・学生支援機構）</li>
+<li>資本基準は資本金等の額ではなく<b>資本金＋資本準備金</b></li>
+</ul></div>
+"""),
+
+("資本の払戻し 発行会社：交付金銭を2つに割る", "令8①十八・令9①十二　演習タブ", r"""
+<div class="lab">払戻割合 15,000,000 ÷ 70,000,000 ＝ 0.2142… → <b>0.215</b>（小数点以下3位未満切上げ）</div>
+<div class="lab">交付した金銭 15,000,000 の中身</div>
+<div class="sbar"><div class="c1" style="flex:86"><b>減資資本金額 8,600,000</b>40,000,000 × 0.215<br>→ 資本金等の額</div><div class="c2" style="flex:64"><b>みなし配当 6,400,000</b>残り<br>→ 利益積立金額</div></div>
+<div class="lab">別表五(一)</div>
+<div class="tw"><table>
+<tr><th>表</th><th>行名</th><th>増③</th></tr>
+<tr><td>Ⅰ</td><td>資本金等の額</td><td>△6,400,000</td></tr>
+<tr><td>Ⅱ</td><td>利益積立金額</td><td>＋6,400,000</td></tr>
+<tr><td>Ⅱ</td><td>資本準備金・その他資本剰余金</td><td>会計の数字を写すだけ</td></tr>
+</table></div>
+<div class="miss"><h4>間違えたところ（12/17）</h4><ul>
+<li>行名を「みなし配当」と書いた → Ⅰ「資本金等の額」、Ⅱ「利益積立金額」</li>
+<li>資本準備金 1,500,000 は会計の中の振替。調整行にしない</li>
+</ul></div>
+"""),
+
+("資本の払戻し 株主：譲渡原価は帳簿価額×払戻割合", "法24・法61の2⑱・令119の9　演習タブ", r"""
+<div class="lab">受け取った金銭 2,250,000（15,000株／100,000株）の中身</div>
+<div class="sbar"><div class="c1" style="flex:129"><b>譲渡対価 1,290,000</b></div><div class="c2" style="flex:96"><b>みなし配当 960,000</b>源泉 196,032</div></div>
+<div class="lab">譲渡原価は「帳簿価額 × 発行会社と同じ払戻割合」</div>
+<div class="sbar"><div class="c3" style="flex:258"><b>譲渡原価 2,580,000</b>12,000,000 × 0.215</div><div class="c4" style="flex:942">残る帳簿価額 9,420,000</div></div>
+<p class="eq">譲渡損益 1,290,000 − 2,580,000 ＝ △1,290,000</p>
+<div class="lab">会社は手取額を全額「受取配当金」にしていた</div>
+<div class="flow">
+<div><b>会社の利益</b>＋2,053,968</div>
+<div><b>税務の利益</b>960,000 − 196,032 − 1,290,000 ＝ △526,032</div>
+<div class="r"><b>差 2,580,000</b>有価証券 減算・留保</div>
+</div>
+<div class="miss"><h4>間違えたところ（12/17）</h4><ul>
+<li>有価証券 ＋330,000（加算）と書いた → <b>△2,580,000（減算・留保）</b></li>
+<li>△330,000 になるのは、会社が受取額で有価証券を減らしていた場合。会社の経理を必ず読む</li>
+</ul></div>
+"""),
+
+("自己株式：相対は2つに割る、市場は全部資本金等", "令8①二十・二十一・令9①十四　演習タブ", r"""
+<div class="lab">(1) 相対取引 4,000株を 3,000,000</div>
+<div class="sbar"><div class="c1" style="flex:2"><b>取得資本金額 2,000,000</b>50,000,000÷100,000株×4,000株<br>→ Ⅱ 自己株式</div><div class="c2" style="flex:1"><b>みなし配当 1,000,000</b>→ Ⅰ 自己株式</div></div>
+<div class="lab">(2) 市場で 1,000株を 900,000</div>
+<div class="sbar"><div class="c1" style="flex:1"><b>全額 900,000 が資本金等の額の減少</b>みなし配当なし（法24①五号括弧書）→ Ⅱ 自己株式のみ</div></div>
+<div class="lab">(3) 欠損填補（その他資本剰余金 8,000,000 → 繰越利益剰余金）</div>
+<div class="sbar"><div class="c4" style="flex:1"><b>税務仕訳なし</b>資本金等も利益積立金も動かない。Ⅰ・Ⅱに会計の数字を写して正味ゼロ</div></div>
+<div class="tw"><table>
+<tr><th></th><th>Ⅰ（利益積立金額）</th><th>Ⅱ（資本金等の額）</th></tr>
+<tr><td>(1) 相対</td><td>自己株式 △1,000,000</td><td>自己株式 △2,000,000</td></tr>
+<tr class="hl"><td>(2) 市場</td><td>記入なし</td><td>自己株式 △900,000</td></tr>
+<tr><td>合計</td><td>△1,000,000</td><td>△2,900,000</td></tr>
+</table></div>
+<div class="miss"><h4>間違えたところ（12/17）</h4><ul>
+<li>(2) 市場購入をⅠに △900,000 → 割り振らずに<b>全額Ⅱ</b></li>
+<li>次に相対で取得するときの直前の発行済株式数は、自己株式5,000株を除いた 95,000株</li>
+</ul></div>
+"""),
+]

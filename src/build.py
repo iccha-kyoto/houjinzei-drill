@@ -15,6 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from content import THEORY, BT4, KEISAN, KAISEI, ENSHU  # noqa: E402
+from zukai import ZUKAI, ZUKAI_CSS  # noqa: E402
 import schedule  # noqa: E402
 
 BASE = os.path.dirname(os.path.abspath(__file__))
@@ -44,6 +45,7 @@ DATA = {
     "keisan": [{"title": t, "seg": seg(s)} for t, s in KEISAN],
     "enshu": [{"title": t, "q": q, "a": a} for t, q, a in ENSHU],
     "kaisei": [{"title": t, "art": a, "pillars": pack_pillars(p)} for t, a, p in KAISEI],
+    "zukai": [{"title": t, "art": a, "html": h.strip()} for t, a, h in ZUKAI],
 }
 
 STYLE = """
@@ -104,6 +106,7 @@ HTML = """<!doctype html>
     <button role="tab" data-t="bt4" aria-selected="false">別表四</button>
     <button role="tab" data-t="keisan" aria-selected="false">計算</button>
     <button role="tab" data-t="enshu" aria-selected="false">演習</button>
+    <button role="tab" data-t="zukai" aria-selected="false">図解</button>
     <button role="tab" data-t="kaisei" aria-selected="false">改正・新論点</button>
   </nav>
 </header>
@@ -164,6 +167,11 @@ function render(){
   } else if(tab==='enshu'){
     var ea=d.enshu;
     h=(showAll?ea:win(ea,mod(ORD,ea.length),N_ENSHU)).map(enshuCard).join('');
+  } else if(tab==='zukai'){
+    var za=d.zukai||[];
+    h='<div class="note">これまで添削した理論と、演習タブの弱点分野を図にしたもの。赤い枠は答案で間違えたところ。</div>'
+      +'<div class="zk-nav">'+za.map(function(o,i){return '<button type="button" data-zk="'+i+'">'+esc(o.title.split('：')[0])+'</button>';}).join('')+'</div>'
+      +za.map(function(o,i){return '<div class="card zk-card" id="zk'+i+'"><h2>'+esc(o.title)+'</h2><div class="art">'+esc(o.art)+'</div><div class="zk">'+o.html+'</div></div>';}).join('');
   } else {
     var arr=d[tab], n={bt4:N_BT4,keisan:N_KEISAN,kaisei:N_KAISEI}[tab];
     var pick=showAll?arr:win(arr,mod(ORD,arr.length),n);
@@ -183,6 +191,7 @@ document.querySelectorAll('.tabs button').forEach(function(b){
 });
 document.getElementById('app').addEventListener('click',function(e){
   if(e.target.classList.contains('b')) e.target.classList.toggle('on');
+  if(e.target.dataset.zk!==undefined){var z=document.getElementById('zk'+e.target.dataset.zk);if(z)z.scrollIntoView({behavior:'smooth',block:'start'});}
   if(e.target.classList.contains('reveal')){
     var a=e.target.nextElementSibling; a.hidden=!a.hidden;
     e.target.textContent=a.hidden?'解答を見る':'解答を隠す';}});
@@ -206,7 +215,7 @@ render();
 def main():
     out_dir = os.path.join(BASE, "site")
     os.makedirs(out_dir, exist_ok=True)
-    page = HTML.replace("__STYLE__", STYLE).replace(
+    page = HTML.replace("__STYLE__", STYLE + ZUKAI_CSS).replace(
         "__DATA__", json.dumps(DATA, ensure_ascii=False, separators=(",", ":")))
     path = os.path.join(out_dir, "index.html")
     with open(path, "w", encoding="utf-8") as f:
@@ -215,7 +224,7 @@ def main():
     n_black = page.count('"b":')
     print(f"[ok] {path}")
     print(f"     理論{len(THEORY)}題 / 別表四{len(BT4)}枚 / 計算{len(KEISAN)}件 / 改正{len(KAISEI)}件"
-          f" / 演習{len(ENSHU)}問 / 墨消し{n_black}箇所")
+          f" / 演習{len(ENSHU)}問 / 図解{len(ZUKAI)}枚 / 墨消し{n_black}箇所")
     print(f"     本日: {d['set_label']}　本試験まで{d['days_left']}日")
 
 
